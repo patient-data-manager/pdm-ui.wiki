@@ -1,5 +1,13 @@
 Below is a list of best practices for this repo. It includes React/Redux best practices and other code consistency rules.
 
+## CODE BASE
+* Use 2 space tabs
+* Do not use single letter variables like `r` (instead use words like `result` to make the code more readable)
+* Use camelcase for all javascript variables and filenames (ex. `providersList`)
+* Use ES6 javascript specification
+* Use semicolons
+* Use `yarn` to handle dependencies
+
 ## REACT/REDUX
 ### Actions
 * All API calls should be made from an action
