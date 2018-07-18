@@ -1,12 +1,33 @@
 Below is a list of best practices for this repo. It includes React/Redux best practices and other code consistency rules.
 
-## CODE BASE
+## GENERAL
 * Use 2 space tabs
 * Do not use single letter variables like `r` (instead use words like `result` to make the code more readable)
 * Use camelcase for all javascript variables and filenames (ex. `providersList`)
 * Use ES6 javascript specification
 * Use semicolons
 * Use `yarn` to handle dependencies
+* Make sure all dependencies in `package.json` have a version
+* When writing javascript objects, if the object is inside JSX, don't include a space between the brackets, otherwise do:
+```javascript
+...
+  render() {
+    const myObject = { id: 1 }; // spaces between brackets
+
+    return <div>{myObject}</div>; // no spaces between brackets
+  }
+...
+```
+
+## CSS
+* Use SASS
+* Nest selectors where you can
+* All components should have a class name that matches the component name, so all SASS rules can live under that selector:
+```scss
+.providers {
+  ... // all Provider component rules live here
+}
+```
 
 ## REACT/REDUX
 ### Actions
