@@ -18,6 +18,7 @@ Below is a list of best practices for this repo. It includes React/Redux best pr
   }
 ...
 ```
+* When using quotes for attributes in JSX, use double quotes, otherwise use single quotes
 
 ## CSS
 * Use SASS
