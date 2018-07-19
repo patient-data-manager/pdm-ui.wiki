@@ -1,4 +1,4 @@
-Below is a list of best practices for this repo. Some of these guidelines are agreed upon best practices for the JS/React/Redux community, others are simply stated rules to keep the codebase clean and consistent. If you feel anything in here should be changed, please feel free to discuss with the team.
+Below is a list of best practices for this repo. Some of these guidelines are agreed upon best practices from the JS/React/Redux community, others are simply stated rules to keep the codebase clean and consistent. If you feel anything in here should be changed, please feel free to discuss with the team.
 
 ## TODO before you make a Pull Request
 * Make sure you've followed all guidelines in the rest of this document
