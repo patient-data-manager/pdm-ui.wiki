@@ -1,10 +1,17 @@
 Below is a list of best practices for this repo. It includes React/Redux best practices and other code consistency rules.
 
+## TODO before you make a Pull Request
+* Make sure you've followed all guidelines in the rest of this document
+* Remove any `console.log` or `console.debug` statements you may have used for debugging
+* Run `yarn run lint` and fix any linting errors you have
+* Run `yarn test` and make sure all tests pass including any tests you've added
+* Make sure your code is DRY ("Don't Repeat Yourself") - in other words, don't duplicate code
+* Add comments to your code only where you need to explain complex thoughts
+
 ## GENERAL
 * Use 2 space tabs
 * Do not use single letter variables like `r` (instead use words like `result` to make the code more readable)
 * Use camelcase for all javascript variables and filenames (ex. `providersList`)
-* Use ES6 javascript specification
 * Use semicolons
 * Use `yarn` to handle dependencies
 * Make sure all dependencies in `package.json` have a version
@@ -19,6 +26,14 @@ Below is a list of best practices for this repo. It includes React/Redux best pr
 ...
 ```
 * When using quotes for attributes in JSX, use double quotes, otherwise use single quotes
+
+## ES6
+* When writing a function, use:
+```javascript
+myFunction = () => {
+  ...
+}
+```
 
 ## CSS
 * Use SASS
