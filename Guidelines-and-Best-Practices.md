@@ -10,19 +10,20 @@ Below is a list of best practices for this repo. Some of these guidelines are ag
 
 ## General
 * Use 2 space tabs
-* Do not use single letter variables like `r` (instead use words like `result` to make the code more readable)
 * Use semicolons
+* Do not use single letter variables like `r` (instead use words like `result` to make the code more readable)
 * Use `yarn` to handle dependencies, not `npm`
 * Make sure all dependencies in `package.json` have a version
+* When using quotes for attributes in JSX, use double quotes, otherwise use single quotes
 * When writing javascript objects, if the object is inside JSX, don't include a space between the brackets, otherwise do:
   ```javascript
   render() {
     const myObject = { id: 1 }; // spaces between brackets
 
-    return <div>{myObject}</div>; // no spaces between brackets
+    return <div>{myObject}</div>; // JSX = no spaces between brackets
   }
   ```
-* When using quotes for attributes in JSX, use double quotes, otherwise use single quotes
+
 
 ## Naming Conventions
 * Use camelcase for all javascript variables and filenames (ex. `providersList`)
@@ -33,8 +34,12 @@ Below is a list of best practices for this repo. Some of these guidelines are ag
 ## ES6 Javascript
 * Use class properties when writing functions, which gets rid of the need to bind the context of our class methods to the class’ context:
   ```javascript
-  myFunction = () => { ... } // do this
-  myFunction() { ... } // not this
+  myFunction = () => { ... } // do this - arrow functions adopt the context they’re defined in
+
+  // not this
+  constructor() { this.myFunction.bind(this); }
+  myFunction() { ... }
+  ```
 * Use small functions, each with a single responsibility (this could mean breaking up complex functions or components into many smaller ones)
 * Destructure where it makes sense
   * Ex. Use `import React, { Component } from 'react';` => `class MyComponent extends Component {}`
@@ -44,10 +49,9 @@ Below is a list of best practices for this repo. Some of these guidelines are ag
   { booleanTest && <MyComponent /> } // do this
   { booleanTest ? <MyComponent /> : null } // not this
   ```
-*
 
 ## CSS
-* Use SASS
+* Use [SASS](https://sass-lang.com/)
 * Nest selectors where you can
 * All components should have a class name that matches the component name, so all SASS rules can live under that selector:
   ```scss
@@ -70,7 +74,7 @@ Below is a list of best practices for this repo. Some of these guidelines are ag
   * Your code’s functionality has become unwieldy (hundreds of lines)
   * A part of your component represents its own thing
   * You plan to reuse a part of your component elsewhere
-* Use `propTypes` on every component and container if any props are passed in
+* Use `propTypes` on every component and container if any props are passed in (remember to `import PropTypes from 'prop-types';`
 * Use `defaultProps` for any component that has any default props, or when a propType is not required (note: containers don't need defaultProps since they come directly from the redux store)
 * Components/containers should all follow the following basic structure:
   * Imports - from dependencies
@@ -88,13 +92,20 @@ Below is a list of best practices for this repo. Some of these guidelines are ag
     ```javascript
     function mapDispatchToProps(dispatch) {
       return bindActionCreators({
-        logoutUser,
-        loadProfiles
+        loginUser // actions go here
     }, dispatch);
     ````
   * mapStateToProps, if container with props from state:
+    ```javscript
+    function mapStateToProps(state) {
+      return {
+        isAuthenticated: state.auth.isAuthenticated // props derived from redux store
+      };
+    }
     ```
-}
+  * Export statement, if container or requires a constructed export: `export default connect(mapStateToProps, mapDispatchToProps)(MyComponent);`
+* Don't use `displayName` unless you want the name to be different from the function or class (it's inferred)
+
 ### Actions
 * All API calls should be made from an action
 * Handle all success and failures in the action, not the component:
@@ -157,6 +168,14 @@ export function loadProviders() {
   };
 }
 ```
+## Routes
+* Routes live in `containers/Root.js`
+* Use `<PrivateRoute />` for routes that require authentication
+* Use push-state URLs over hash-based URLs, unless needed
+
 
 ## Resources
+* [React](https://reactjs.org/)
+* [Redux](https://redux.js.org/)
+* [SASS](https://sass-lang.com/)
 * React DevTools for [Chrome](https://chrome.google.com/webstore/detail/react-developer-tools/fmkadmapgofadopljbjfkapdkoienihi?hl=en) or [Firefox](https://addons.mozilla.org/en-US/firefox/addon/react-devtools/)
