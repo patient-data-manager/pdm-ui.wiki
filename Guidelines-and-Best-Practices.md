@@ -1,55 +1,103 @@
-Below is a list of best practices for this repo. It includes React/Redux best practices and other code consistency rules.
+Below is a list of best practices for this repo. Some of these guidelines are agreed upon best practices for the JS/React/Redux community, others are simply stated rules to keep the codebase clean and consistent. If you feel anything in here should be changed, please feel free to discuss with the team.
 
 ## TODO before you make a Pull Request
 * Make sure you've followed all guidelines in the rest of this document
 * Remove any `console.log` or `console.debug` statements you may have used for debugging
 * Run `yarn run lint` and fix any linting errors you have
 * Run `yarn test` and make sure all tests pass including any tests you've added
-* Make sure your code is DRY ("Don't Repeat Yourself") - in other words, don't duplicate code
+* Make sure your code is DRY ("Don't Repeat Yourself") - in other words, try not to duplicate code
 * Add comments to your code only where you need to explain complex thoughts
 
-## GENERAL
+## General
 * Use 2 space tabs
 * Do not use single letter variables like `r` (instead use words like `result` to make the code more readable)
-* Use camelcase for all javascript variables and filenames (ex. `providersList`)
 * Use semicolons
-* Use `yarn` to handle dependencies
+* Use `yarn` to handle dependencies, not `npm`
 * Make sure all dependencies in `package.json` have a version
 * When writing javascript objects, if the object is inside JSX, don't include a space between the brackets, otherwise do:
-```javascript
-...
+  ```javascript
   render() {
     const myObject = { id: 1 }; // spaces between brackets
 
     return <div>{myObject}</div>; // no spaces between brackets
   }
-...
-```
+  ```
 * When using quotes for attributes in JSX, use double quotes, otherwise use single quotes
 
-## ES6
-* When writing a function, use:
-```javascript
-myFunction = () => {
-  ...
-}
-```
+## Naming Conventions
+* Use camelcase for all javascript variables and filenames (ex. `providersList`)
+* Boolean variables, or functions that return a boolean value, should start with “is,” “has” or “should”
+* Functions should be named for what they do, not how they do it (ex. `loadConfig`, not `loadConfigFromServer`)
+* Use uppercase for constants
+
+## ES6 Javascript
+* Use class properties when writing functions, which gets rid of the need to bind the context of our class methods to the class’ context:
+  ```javascript
+  myFunction = () => { ... } // do this
+  myFunction() { ... } // not this
+* Use small functions, each with a single responsibility (this could mean breaking up complex functions or components into many smaller ones)
+* Destructure where it makes sense
+  * Ex. Use `import React, { Component } from 'react';` => `class MyComponent extends Component {}`
+  * Ex. Define props and state at the start of functions if using more than once: `const { loading, user } = this.props;`
+* Don't use ternary operators with a null catch:
+  ```javascript
+  { booleanTest && <MyComponent /> } // do this
+  { booleanTest ? <MyComponent /> : null } // not this
+  ```
+*
 
 ## CSS
 * Use SASS
 * Nest selectors where you can
 * All components should have a class name that matches the component name, so all SASS rules can live under that selector:
-```scss
-.providers {
-  ... // all Provider component rules live here
-}
-```
+  ```scss
+  .providers {
+    ... // all Provider component rules live here
+  }
+  ```
 
-## REACT/REDUX
+## React/Redux
+* Use containers only when it makes sense for a component to have direct access to the redux store (ex. if it's a route), otherwise it should be a component
+* Use stateless functional components if the component is render-only, instead of defining a class:
+  ```javascript
+  const TableRowWrapper = ({ children }) => (
+    <tr>
+      {children}
+    </tr>
+  );
+  ```
+* Break up your component into new components if any of these apply:
+  * Your code’s functionality has become unwieldy (hundreds of lines)
+  * A part of your component represents its own thing
+  * You plan to reuse a part of your component elsewhere
+* Use `propTypes` on every component and container if any props are passed in
+* Use `defaultProps` for any component that has any default props, or when a propType is not required (note: containers don't need defaultProps since they come directly from the redux store)
+* Components/containers should all follow the following basic structure:
+  * Imports - from dependencies
+  * Imports - relative paths (break these up by type - ex. actions, utils, components)
+  * Constants, if any
+  * Class header - use `export default` if not a container or doesn't need a constructed export
+    * Constructor, if needed
+    * React Lifecycles, if needed
+    * Class functions, if needed
+    * Class render partials, if needed (ex. `renderHeader = () => { ... }`)
+    * Class render function (ex. `render() { return (...); }`)
+  * propTypes (ex. `MyComponent.propTypes = { ... };`)
+  * defaultTypes, if any (ex. `MyComponent.defaultTypes = { ... };`)
+  * mapDispatchToProps, if container with actions:
+    ```javascript
+    function mapDispatchToProps(dispatch) {
+      return bindActionCreators({
+        logoutUser,
+        loadProfiles
+    }, dispatch);
+    ````
+  * mapStateToProps, if container with props from state:
+    ```
+}
 ### Actions
 * All API calls should be made from an action
 * Handle all success and failures in the action, not the component:
-
 ```javascript
 import * as types from './types';
 import axios from 'axios';
@@ -110,4 +158,5 @@ export function loadProviders() {
 }
 ```
 
-
+## Resources
+* React DevTools for [Chrome](https://chrome.google.com/webstore/detail/react-developer-tools/fmkadmapgofadopljbjfkapdkoienihi?hl=en) or [Firefox](https://addons.mozilla.org/en-US/firefox/addon/react-devtools/)
