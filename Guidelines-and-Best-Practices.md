@@ -49,6 +49,10 @@ Below is a list of best practices for this repo. Some of these guidelines are ag
   { booleanTest && <MyComponent /> } // do this
   { booleanTest ? <MyComponent /> : null } // not this
   ```
+* When iterating over arrays:
+  * Use `.map()` when you need to create a new array with the results of calling a provided function on every element in the calling array (most common)
+  * Use `.forEach()` when you need to execute a provided function once for each array element
+  * If mapping over data and returning JSX, make sure to include a unique `key` attribute in the parent node
 
 ## CSS
 * Use [SASS](https://sass-lang.com/)
@@ -59,6 +63,11 @@ Below is a list of best practices for this repo. Some of these guidelines are ag
     ... // all Provider component rules live here
   }
   ```
+* Use variables for all colors, found in `src/styles/elements/variables.scss`;
+* Mirror file structure of components and containers
+* Styles shared across components live in `src/styles/elements`
+* Stay away from Bootstrap if you can (may phase out later) and use [Flexbox](https://css-tricks.com/snippets/css/a-guide-to-flexbox/) instead
+* Use [SASS Mixins](https://sass-lang.com/guide) when you need to create groups of CSS declarations to use in multiple places
 
 ## React/Redux
 * Use containers only when it makes sense for a component to have direct access to the redux store (ex. if it's a route), otherwise it should be a component
@@ -173,6 +182,10 @@ export function loadProviders() {
 * Use `<PrivateRoute />` for routes that require authentication
 * Use push-state URLs over hash-based URLs, unless needed
 
+## Testing
+* Tests live in `src/__tests__`
+* Test mocks live in `src/__mocks__`
+* Use [Enzyme](https://github.com/airbnb/enzyme) and [Jest](https://jestjs.io/) for tests
 
 ## Resources
 * [React](https://reactjs.org/)
