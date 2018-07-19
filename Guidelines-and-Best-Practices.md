@@ -3,19 +3,19 @@ Below is a list of best practices for this repo. Some of these guidelines are ag
 ## TODO before you make a Pull Request
 * Make sure you've followed all guidelines in the rest of this document
 * Remove any `console.log` or `console.debug` statements you may have used for debugging
-* Run `yarn run lint` and fix any linting errors you have
+* Run `yarn run lint` and fix any linting errors you have (note: you can also run `yarn run lint --fix` to automatically fix some of the rules like spacing)
 * Run `yarn test` and make sure all tests pass including any tests you've added
 * Make sure your code is DRY ("Don't Repeat Yourself") - in other words, try not to duplicate code
 * Add comments to your code only where you need to explain complex thoughts
 
 ## General
-* Use 2 space tabs
-* Use semicolons
+* Use 2 space tabs (eslint rule)
+* Use semicolons (eslint rule)
 * Do not use single letter variables like `r` (instead use words like `result` to make the code more readable)
 * Use `yarn` to handle dependencies, not `npm`
 * Make sure all dependencies in `package.json` have a version
-* When using quotes for attributes in JSX, use double quotes, otherwise use single quotes
-* When writing javascript objects, if the object is inside JSX, don't include a space between the brackets, otherwise do:
+* When using quotes for attributes in JSX, use double quotes, otherwise use single quotes (eslint rule)
+* When writing javascript objects, if the object is inside JSX, don't include a space between the brackets, otherwise do: 
   ```javascript
   render() {
     const myObject = { id: 1 }; // spaces between brackets
@@ -23,7 +23,6 @@ Below is a list of best practices for this repo. Some of these guidelines are ag
     return <div>{myObject}</div>; // JSX = no spaces between brackets
   }
   ```
-
 
 ## Naming Conventions
 * Use camelcase for all javascript variables and filenames (ex. `providersList`)
@@ -39,6 +38,11 @@ Below is a list of best practices for this repo. Some of these guidelines are ag
   // not this
   constructor() { this.myFunction.bind(this); }
   myFunction() { ... }
+
+  // nor this
+  render() {
+    return <div onClick={() => this.myFunction()}></div>;
+  }
   ```
 * Use small functions, each with a single responsibility (this could mean breaking up complex functions or components into many smaller ones)
 * Destructure where it makes sense
