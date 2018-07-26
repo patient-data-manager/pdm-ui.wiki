@@ -109,7 +109,7 @@ Below is a list of best practices for this repo. Some of these guidelines are ag
   * Your code’s functionality has become unwieldy (hundreds of lines)
   * A part of your component represents its own thing
   * You plan to reuse a part of your component elsewhere
-* Use `propTypes` on every component and container if any props are passed in (remember to `import PropTypes from 'prop-types';`)
+* Use React [PropTypes](https://reactjs.org/docs/typechecking-with-proptypes.html) on every component and container if any props are passed in (remember to `import PropTypes from 'prop-types';`)
 * Use `defaultProps` for any component that has any default props, or when a propType is not required (note: containers don't need defaultProps since they come directly from the redux store)
 * Components/containers should all follow the following basic structure:
   * Imports - from dependencies
