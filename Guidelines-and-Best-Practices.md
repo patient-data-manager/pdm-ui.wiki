@@ -215,6 +215,46 @@ export function loadProviders() {
   };
 }
 ```
+### Reducers
+* Combine all reducers in `src/reducers/index.js`:
+  ```javascript
+    import { combineReducers } from 'redux';
+    import { routerReducer } from 'react-router-redux';
+
+    import authReducer from './auth';
+
+    const rootReducer = combineReducers({
+      routing: routerReducer,
+      auth: authReducer
+      // add more reducers here
+    });
+
+    export default rootReducer;
+  ```
+* Reducers should be set up as follows:
+  ```javascript
+    import * as types from '../actions/types';
+    
+    const defaultState = { providers: [], loadProviders: { isLoading: false, loadStatus: null } };
+
+    function providers(state = defaultState, action) {
+      switch (action.type) {
+      ...
+      case types.LOAD_PROVIDERS_SUCCESS:
+        return {
+          ...state,
+          providers: action.providers,
+          loadProviders: { isLoading: false, loadStatus: 'success' } 
+        };
+      ...
+      default:
+        return state;
+      }
+    }
+
+    export default providers;
+  ```
+
 ## Routes
 * Routes live in `containers/Root.js`
 * Use `<PrivateRoute />` for routes that require authentication
