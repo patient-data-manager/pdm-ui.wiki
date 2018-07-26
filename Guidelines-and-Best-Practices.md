@@ -85,7 +85,7 @@ Below is a list of best practices for this repo. Some of these guidelines are ag
 * All components should have a class name that matches the component name, so all SASS rules can live under that selector:
   ```scss
   .providers {
-    ... // all Provider component rules live here
+    ... // all Providers component rules live here
   }
   ```
 * Use variables for all colors, found in `src/styles/elements/variables.scss`;
