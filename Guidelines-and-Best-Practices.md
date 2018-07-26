@@ -7,6 +7,7 @@ Below is a list of best practices for this repo. Some of these guidelines are ag
 * Run `yarn test` and make sure all tests pass including any tests you've added
 * Make sure your code is DRY ("Don't Repeat Yourself") - in other words, try not to duplicate code
 * Add comments to your code only where you need to explain complex thoughts
+* Make sure your branch is rebased with the branch you're merging into
 
 ## General
 * Use 2 space tabs (eslint rule)
