@@ -25,7 +25,7 @@ Below is a list of best practices for this repo. Some of these guidelines are ag
   ```
 
 ## Naming Conventions
-* Use camelcase for all javascript variables and filenames (ex. `providersList`)
+* Use lowerCamelCase for all javascript variables and filenames (ex. `providersList`) except for component names, where you should use CamelCase (ex. `MyComponent`)
 * Boolean variables, or functions that return a boolean value, should start with “is,” “has” or “should”
 * Functions should be named for what they do, not how they do it (ex. `loadConfig`, not `loadConfigFromServer`)
 * Use uppercase for constants
