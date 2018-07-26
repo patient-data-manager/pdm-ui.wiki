@@ -33,7 +33,7 @@ Below is a list of best practices for this repo. Some of these guidelines are ag
 * Begin all event handlers with `handle` (ex. `handleClick = () => { ... }`)
 
 ## FontAwesome
-* On this project we're using `FontAwesomeIcons`, which allows us to use to FontAwesome 5 icons:
+* In this project we use `FontAwesomeIcons`, which allows us to use to FontAwesome 5 icons:
    ```javascript
       import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
       ...
