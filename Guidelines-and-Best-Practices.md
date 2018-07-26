@@ -30,6 +30,20 @@ Below is a list of best practices for this repo. Some of these guidelines are ag
 * Functions should be named for what they do, not how they do it (ex. `loadConfig`, not `loadConfigFromServer`)
 * Use uppercase for constants
 
+## FontAwesome
+* On this project we're using `FontAwesomeIcons`, which allows us to use to FontAwesome 5 icons:
+   ```javascript
+      import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+      ...
+      <FontAwesomeIcon icon="check" />
+      ...
+   ```
+* All font awesome icons need to be initialized in `src/utils/fontAwesomeConfig.js`:
+   ```javascript
+      import { faCheck } from '@fortawesome/free-solid-svg-icons';
+      library.add(faCheck);
+   ```
+
 ## ES6 Javascript
 * Use class properties when writing functions, which gets rid of the need to bind the context of our class methods to the class’ context:
   ```javascript
@@ -57,6 +71,11 @@ Below is a list of best practices for this repo. Some of these guidelines are ag
   * Use `.map()` when you need to create a new array with the results of calling a provided function on every element in the calling array (most common)
   * Use `.forEach()` when you need to execute a provided function once for each array element
   * If mapping over data and returning JSX, make sure to include a unique `key` attribute in the parent node
+* When building strings, don't use `+`, instead use template literals:
+   ```javascript
+      const index = 1;
+      const myClass = `${index} is the index`;
+   ```
 
 ## CSS
 * Use [SASS](https://sass-lang.com/)
@@ -72,6 +91,7 @@ Below is a list of best practices for this repo. Some of these guidelines are ag
 * Styles shared across components live in `src/styles/elements`
 * Stay away from Bootstrap if you can (may phase out later) and use [Flexbox](https://css-tricks.com/snippets/css/a-guide-to-flexbox/) instead
 * Use [SASS Mixins](https://sass-lang.com/guide) when you need to create groups of CSS declarations to use in multiple places
+* When setting font sizes, use `em`, not `px` (ex. `font-size: 1.2em;`)
 
 ## React/Redux
 * Use containers only when it makes sense for a component to have direct access to the redux store (ex. if it's a route), otherwise it should be a component
@@ -118,6 +138,18 @@ Below is a list of best practices for this repo. Some of these guidelines are ag
     ```
   * Export statement, if container or requires a constructed export: `export default connect(mapStateToProps, mapDispatchToProps)(MyComponent);`
 * Don't use `displayName` unless you want the name to be different from the function or class (it's inferred)
+* When returning a React block, the syntax differs if the block you're returning is one line or multiple lines:
+   ```javascript
+      return <div>Some text<div>;
+   ```
+   vs.
+   ```javascript
+      return (
+         <div>
+            <span>Some text</span>
+         </div>
+      );
+   ```
 
 ### Actions
 * All API calls should be made from an action
