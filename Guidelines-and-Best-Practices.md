@@ -30,7 +30,7 @@ Below is a list of best practices for this repo. Some of these guidelines are ag
 * Functions should be named for what they do, not how they do it (ex. `loadConfig`, not `loadConfigFromServer`)
 * Use uppercase for constants
 * Begin all React render partials with `render` (ex. `renderHeader = () => { ... }`)
-* Begin all `onClick` and other event handlers with `handle` (ex. `handleClick = () => { ... }`)
+* Begin all event handlers with `handle` (ex. `handleClick = () => { ... }`)
 
 ## FontAwesome
 * On this project we're using `FontAwesomeIcons`, which allows us to use to FontAwesome 5 icons:
